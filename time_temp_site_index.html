@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World Time, Temperature & Daylight Info | Live Clocks & Stopwatch</title>
+  <meta name="description" content="Check your local time, live temperature, daylight savings info, and use an online stopwatch—available in multiple languages with Celsius/Fahrenheit options." />
+  <meta name="keywords" content="current time, live clock, stopwatch online, temperature, daylight savings, world time, multilingual clock, celsius, fahrenheit" />
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 15px;
+    }
+    h1 { margin-top: 10px; }
+    .ad-box { width: 100%; max-width: 728px; margin: 20px auto; border: 1px dashed #ccc; border-radius: 6px; min-height: 90px; background: #fafafa; display: flex; align-items: center; justify-content: center; font-size: 0.9em; color: #777; }
+    .clock-container, .info-box { margin: 20px auto; max-width: 450px; background: #f9f9f9; border-radius: 10px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .analog-clock { position: relative; width: 200px; height: 200px; border: 8px solid #333; border-radius: 50%; margin: 0 auto; background: #fff; }
+    .hand { position: absolute; top: 50%; left: 50%; transform-origin: bottom center; }
+    .hour { width: 6px; height: 50px; background: #333; }
+    .minute { width: 4px; height: 70px; background: #555; }
+    .second { width: 2px; height: 90px; background: red; }
+    .digital { font-size: 1.8em; margin-top: 10px; }
+    select, input, button { margin: 5px; padding: 8px 12px; border-radius: 5px; border: 1px solid #ccc; font-size: 1em; }
+    button { background: #0288d1; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0277bd; }
+  </style>
+</head>
+<body>
+  <h1 id="title">🌎 Global Time, Temperature & Daylight Info</h1>
+
+  <!-- Top Ad Slot -->
+  <div class="ad-box">Ad Placeholder (Header)</div>
+
+  <label for="lang">🌐 Language:</label>
+  <select id="lang">
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+    <option value="zh">中文</option>
+    <option value="ja">日本語</option>
+  </select>
+
+  <div class="clock-container">
+    <h2 id="clockTitle">Current Time</h2>
+    <div class="analog-clock">
+      <div class="hand hour" id="hourHand"></div>
+      <div class="hand minute" id="minuteHand"></div>
+      <div class="hand second" id="secondHand"></div>
+    </div>
+    <div class="digital" id="digital"></div>
+    <div class="digital" id="military"></div>
+    <p id="location"></p>
+
+    <label for="citySelect">Select Your City:</label>
+    <select id="citySelect">
+      <option value="auto">Detect Automatically</option>
+      <option value="New York, US">New York, US</option>
+      <option value="Los Angeles, US">Los Angeles, US</option>
+      <option value="Chicago, US">Chicago, US</option>
+      <option value="Indianapolis, IN">Indianapolis, IN</option>
+      <option value="London, UK">London, UK</option>
+      <option value="Berlin, DE">Berlin, DE</option>
+      <option value="Tokyo, JP">Tokyo, JP</option>
+      <option value="Beijing, CN">Beijing, CN</option>
+      <!-- Add more cities as needed -->
+    </select>
+
+    <label for="addressInput">Or Enter Exact Address:</label>
+    <input type="text" id="addressInput" placeholder="123 Main St, City, Country" />
+    <button id="updateLocationBtn">Update Location</button>
+
+    <p id="dstInfo"></p>
+  </div>
+
+  <!-- Middle Ad Slot -->
+  <div class="ad-box">Ad Placeholder (Mid-page)</div>
+
+  <div class="info-box">
+    <h2 id="tempTitle">Temperature</h2>
+    <p id="tempDisplay">Loading...</p>
+    <label for="unit">Unit:</label>
+    <select id="unit">
+      <option value="metric">°C</option>
+      <option value="imperial">°F</option>
+    </select>
+  </div>
+
+  <div class="info-box">
+    <h2 id="stopwatchTitle">Stopwatch</h2>
+    <div id="stopwatchDisplay">00:00:00</div>
+    <button id="startBtn">Start</button>
+    <button id="stopBtn">Stop</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <!-- Bottom Ad Slot -->
+  <div class="ad-box">Ad Placeholder (Footer)</div>
+
+  <footer>
+    <p style="font-size:0.8em;color:#777;">© <span id="year"></span> Global Time & Temperature. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Translations
+    const t = {
+      en:{title:"Global Time, Temperature & Daylight Info",clock:"Current Time",temp:"Temperature",sw:"Stopwatch"},
+      es:{title:"Hora, Temperatura y Día Luminoso",clock:"Hora Actual",temp:"Temperatura",sw:"Cronómetro"},
+      fr:{title:"Heure, Température et Informations sur le Soleil",clock:"Heure Actuelle",temp:"Température",sw:"Chronomètre"},
+      de:{title:"Zeit, Temperatur & Tageslicht Info",clock:"Aktuelle Zeit",temp:"Temperatur",sw:"Stoppuhr"},
+      zh:{title:"全球时间, 温度和日光信息",clock:"当前时间",temp:"温度",sw:"秒表"},
+      ja:{title:"世界の時刻、気温、日光情報",clock:"現在の時刻",temp:"気温",sw:"ストップウォッチ"}
+    };
+    document.getElementById("lang").addEventListener("change",e=>{
+      const L=t[e.target.value];
+      document.getElementById("title").textContent=L.title;
+      document.getElementById("clockTitle").textContent=L.clock;
+      document.getElementById("tempTitle").textContent=L.temp;
+      document.getElementById("stopwatchTitle").textContent=L.sw;
+    });
+
+    // Clock
+    const hH=document.getElementById("hourHand"), mH=document.getElementById("minuteHand"), sH=document.getElementById("secondHand");
+    const dig=document.getElementById("digital"), mil=document.getElementById("military");
+    setInterval(()=>{
+      const n=new Date(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
+      hH.style.transform=`translateX(-50%) rotate(${30*(h%12)+m/2}deg)`;
+      mH.style.transform=`translateX(-50%) rotate(${6*m}deg)`;
+      sH.style.transform=`translateX(-50%) rotate(${6*s}deg)`;
+      dig.textContent=n.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+      mil.textContent=n.toLocaleTimeString([], {hour12:false});
+    },1000);
+
+    // Stopwatch
+    let swInt,elapsed=0; const swD=document.getElementById("stopwatchDisplay");
+    function fmt(sec){const h=String(Math.floor(sec/3600)).padStart(2,"0");const m=String(Math.floor(sec%3600/60)).padStart(2,"0");const s=String(sec%60).padStart(2,"0");return `${h}:${m}:${s}`;}
+    document.getElementById("startBtn").onclick=()=>{if(!swInt){swInt=setInterval(()=>{elapsed++;swD.textContent=fmt(elapsed);},1000);}};
+    document.getElementById("stopBtn").onclick=()=>{clearInterval(swInt); swInt=null;};
+    document.getElementById("resetBtn").onclick=()=>{clearInterval(swInt); swInt=null; elapsed=0; swD.textContent="00:00:00";};
+
+    // Weather & Location
+    async function getWeather(lat, lon){
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+        const data = await res.json();
+        showTemp(data.current_weather.temperature);
+      } catch { document.getElementById("tempDisplay").textContent = "Unable to load temperature."; }
+    }
+    function showTemp(tempC){
+      const u=document.getElementById("unit").value;
+      const val=u==="imperial"?(tempC*9/5+32):tempC;
+      document.getElementById("tempDisplay").textContent=`${val.toFixed(1)}° ${u==="metric"?"C":"F"}`;
+    }
+    document.getElementById("unit").addEventListener("change",()=>navigator.geolocation.getCurrentPosition(p=>getWeather(p.coords.latitude,p.coords.longitude)));
+
+    async function updateLocationByCityOrAddress(cityOrAddress){
+      try {
+        let url;
+        if(cityOrAddress === 'auto'){ navigator.geolocation.getCurrentPosition(pos=>{ getWeather(pos.coords.latitude,pos.coords.longitude); updateDSTInfo(pos.coords.latitude,pos.coords.longitude); }); return; }
+        url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(cityOrAddress)}&format=json&limit=1`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if(data.length>0){
+          const lat = data[0].lat, lon = data[0].lon;
+          getWeather(lat, lon);
+          updateDSTInfo(lat, lon);
+        }
+      } catch { document.getElementById("dstInfo").textContent="Location or DST info unavailable."; }
+    }
+
+    document.getElementById("citySelect").addEventListener("change", e => updateLocationByCityOrAddress(e.target.value));
+    document.getElementById("updateLocationBtn").addEventListener("click", ()=>{
+      const addr = document.getElementById("addressInput").value;
+      if(addr) updateLocationByCityOrAddress(addr);
+    });
+
+    async function updateDSTInfo(lat, lon){
+      try{
+        const tzRes = await fetch(`https://worldtimeapi.org/api/timezone`);
+        const tzList = await tzRes.json();
+        // find nearest timezone (simplified, can be enhanced)
+        const tz = tzList.find(tz=>tz.toLowerCase().includes('us') || tz.toLowerCase().includes('indiana')) || tzList[0];
+        const infoRes = await fetch(`https://worldtimeapi.org/api/timezone/${tz}`);
+        const info = await infoRes.json();
+        let dst = info.dst ? 'Yes, clocks change for daylight savings' : 'No, clocks do not change';
+        let nextChange = info.dst_offset !== undefined ? new Date(info.unixtime*1000 + info.dst_offset*1000).toDateString() : 'N/A';
+        document.getElementById("dstInfo").textContent=`${dst}. Next change: ${nextChange}`;
+      } catch{ document.getElementById("dstInfo").textContent="DST info unavailable."; }
+    }
+
+    // Initialize auto detection
+    updateLocationByCityOrAddress('auto');
+  </script>
+</body>
+</html>
